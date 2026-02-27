@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DROP KITCHEN - Private Chef Booking Request</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* --- Base Layout & Floating Typography --- */
+        body {
+            font-family: 'Neue Haas Grotesk Display Pro', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #110E10; /* Near-black background */
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+            color: #110E10;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Container for the floating text background elements */
+        .background-typography {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        /* Styling for individual floating phrases */
+        .float-text {
+            position: absolute;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.1; /* Subtly integrated */
+            white-space: nowrap;
+            animation: typographyFloat linear infinite;
+        }
+
+        @keyframes typographyFloat {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(15px, 20px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        @keyframes typographyFloatSlow {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(-15px, -15px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        /* --- Main Form Container --- */
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.95); /* Bright white with blur */
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(17, 14, 16, 0.3);
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+            border: 1px solid rgba(247, 167, 45, 0.2);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Premium Header: Brand & Logo Integration --- */
+        .header {
+            background: linear-gradient(135deg, #110E10 0%, #2F7386 100%);
+            color: white;
+            padding: 60px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid #F7A72D;
+        }
+
+        /* Styling for the new logo and brand name grouping */
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        /* Resizing the logo to fit professional requirements */
+        .logo-img {
+            max-width: 180px; /* Constrained width for professional look */
+            max-height: 80px; /* Constrained height for professional look */
+            width: auto;
+            height: auto;
+            margin-bottom: 20px;
+            opacity: 0.95;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* The Main Brand Name */
+        .brand-name {
+            font-size: 3em;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* The Tagline from the request */
+        .tagline {
+            font-size: 1.1em;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #F7A72D; /* Orange accent */
+            margin-bottom: 25px;
+            opacity: 0.95;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Stylish tagline separator lines */
+        .tagline::before, .tagline::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            max-width: 50px;
+            background-color: #F7A72D;
+        }
+
+        /* General page purpose title */
+        .header h1.page-title {
+            font-size: 1.6em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 15px;
+            margin-top: 10px;
+        }
+
+        .header p.descriptive-text {
+            font-size: 1.05em;
+            font-weight: 300;
+            opacity: 0.9;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Form Section Styling --- */
+        .form-content {
+            padding: 40px 30px;
+        }
+
+        .form-section {
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: slideIn 0.6s ease-out forwards;
+        }
+
+        /* Staggered animation times */
+        .form-section:nth-child(1) { animation-delay: 0.1s; }
+        .form-section:nth-child(2) { animation-delay: 0.2s; }
+        .form-section:nth-child(3) { animation-delay: 0.3s; }
+        .form-section:nth-child(4) { animation-delay: 0.4s; }
+        .form-section:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Modernized Section Titles */
+        .section-title {
+            font-size: 1.5em;
+            color: #2F7386; /* Teal */
+            margin-bottom: 25px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* stylish line instead of basic border */
+        .section-title::after {
+            content: '';
+            flex-grow: 1;
+            height: 3px;
+            background: linear-gradient(to right, #2F7386, #F7A72D);
+            border-radius: 3px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #AB4813; /* Rust */
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .required {
+            color: #F7A72D; /* Orange */
+        }
+
+        /* Inputs, Selects, Textareas (Modernized) */
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ecf0f1;
+            border-radius: 12px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background: white;
+            color: #110E10;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #2F7386; /* Teal focus */
+            box-shadow: 0 0 0 4px rgba(47, 115, 134, 0.1);
+            transform: translateY(-2px);
+        }
+
+        input:hover, select:hover, textarea:hover {
+            border-color: #bdc3c7;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Checkbox Styling (Rust Accent) */
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: rgba(47, 115, 134, 0.05);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .checkbox-item:hover {
+            background: rgba(47, 115, 134, 0.1);
+            border-color: rgba(47, 115, 134, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            margin-right: 15px;
+            transform: scale(1.3);
+            accent-color: #AB4813; /* Rust accent */
+        }
+
+        .checkbox-item label {
+            margin-bottom: 0;
+            color: #110E10;
+            font-weight: 500;
+            text-transform: none;
+            letter-spacing: normal;
+        }
+
+        /* Guest Counter Styling (Teal & Orange) */
+        .guest-counter {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(47, 115, 134, 0.05);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(47, 115, 134, 0.1);
+        }
+
+        .counter-btn {
+            background: #2F7386; /* Teal */
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            font-size: 1.6em;
+            font-weight: 300;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .counter-btn:hover {
+            background: #AB4813; /* Rust hover */
+            transform: scale(1.05);
+        }
+
+        .guest-count {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #110E10;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        /* Price Estimator Styling (Scheme Update) */
+        .price-estimator {
+            background: linear-gradient(135deg, #110E10 0%, #2c3e50 100%);
+            border: 2px solid #F7A72D;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(17, 14, 16, 0.2);
+            display: none;
+            animation: slideIn 0.5s ease-out;
+            color: white;
+        }
+
+        .price-estimator h3 {
+            color: #F7A72D;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .price-breakdown {
+            text-align: left;
+            max-width: 500px;
+            margin: 0 auto 20px auto;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 20px;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: rgba(255,255,255,0.9);
+            font-size: 0.95em;
+        }
+
+        .total-price-display {
+            font-size: 2.2em;
+            font-weight: 800;
+            color: white;
+            margin: 15px 0;
+            text-transform: uppercase;
+        }
+
+        .total-price-display span {
+            color: #F7A72D;
+        }
+
+        .price-disclaimer {
+            font-size: 0.85em;
+            color: rgba(255,255,255,0.7);
+            font-style: italic;
+        }
+
+        /* --- Submit Section Styling --- */
+        .submit-section {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #ecf0f1;
+        }
+
+        /* Modernized Submit Button (Orange Gradient) */
+        .submit-btn {
+            background: linear-gradient(135deg, #F7A72D 0%, #AB4813 100%);
+            color: white;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(171, 72, 19, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(171, 72, 19, 0.6);
+        }
+
+        .submit-btn:disabled {
+            background: #bdc3c7;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        /* Stylish Note (Teal Accent) */
+        .note {
+            background: rgba(47, 115, 134, 0.05);
+            border-left: 4px solid #2F7386;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 0 10px 10px 0;
+            font-size: 0.95em;
+            color: #110E10;
+            text-align: left;
+        }
+
+        .note strong {
+            color: #2F7386;
+        }
+
+        /* --- Responsive Design Adjustments --- */
+        @media (max-width: 768px) {
+            .header {
+                padding: 50px 20px;
+            }
+
+            .brand-name {
+                font-size: 2.2em;
+            }
+
+            .tagline {
+                font-size: 0.95em;
+                letter-spacing: 0.15em;
+                margin-bottom: 20px;
+            }
+
+            .header h1.page-title {
+                font-size: 1.4em;
+            }
+
+            .header p.descriptive-text {
+                font-size: 0.95em;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+            
+            .container {
+                margin: 20px 10px;
+            }
+            
+            .form-content {
+                padding: 30px 20px;
+            }
+
+            .total-price-display {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-typography">
+        <div class="float-text" style="color: #AB4813; font-size: 8vw; top: 10%; left: 5%; animation-duration: 12s;">DROP KITCHEN</div>
+        <div class="float-text" style="color: #AB4813; font-size: 4vw; top: 40%; left: 80%; animation-name: typographyFloatSlow; animation-duration: 15s;">Seared Scallops</div>
+        <div class="float-text" style="color: #AB4813; font-size: 3.5vw; top: 75%; left: 10%; animation-duration: 14s;">Truffle Risotto</div>
+
+        <div class="float-text" style="color: #2F7386; font-size: 6vw; top: 25%; left: 55%; animation-name: typographyFloatSlow; animation-duration: 18s;">PRIVATE CHEF</div>
+        <div class="float-text" style="color: #2F7386; font-size: 4vw; top: 60%; left: 65%; animation-duration: 16s;">Ahi Tuna Tataki</div>
+        <div class="float-text" style="color: #2F7386; font-size: 3vw; top: 85%; left: 50%; animation-name: typographyFloatSlow; animation-duration: 13s;">Wagyu Beef</div>
+
+        <div class="float-text" style="color: #F7A72D; font-size: 5vw; top: 5%; left: 60%; animation-duration: 11s;">CULINARY EXPERIENCE</div>
+        <div class="float-text" style="color: #F7A72D; font-size: 4.5vw; top: 50%; left: 15%; animation-name: typographyFloatSlow; animation-duration: 17s;">DROP KITCHEN</div>
+        <div class="float-text" style="color: #F7A72D; font-size: 3.5vw; top: 92%; left: 15%; animation-duration: 15s;">Lobster Thermidor</div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <img src="path/to/your/logo.png" alt="THE DROP KITCHEN Logo" class="logo-img">
+                
+                <h1 class="brand-name">THE DROP KITCHEN</h1>
+                <p class="tagline">DIVERSE RECIPES • OUTSTANDING PALATE</p>
+            020</div>
+            
+            <h1 class="page-title">Private Chef Booking Request</h1>
+            <p class="descriptive-text">Let DROP KITCHEN create an unforgettable culinary experience for you.</p>
+        </div>
+        
+        <form class="form-content" onsubmit="handleSubmit(event)">
+            <div class="form-section">
+                <h2 class="section-title">Contact Information</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name <span class="required">*</span></label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name <span class="required">*</span></label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2 class="section-title">Event Details</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="eventDate">Event Date <span class="required">*</span></label>
+                        <input type="date" id="eventDate" name="eventDate" required min="">
+                    </div>
+                    <div class="form-group">
+                        <label for="eventTime">Preferred Start Time <span class="required">*</span></label>
+                        <input type="time" id="eventTime" name="eventTime" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="guestCount">Number of Guests <span class="required">*</span></label>
+                        <div class="guest-counter">
+                            <button type="button" class="counter-btn" onclick="changeGuestCount(-1)">−</button>
+                            <span class="guest-count" id="guestCountDisplay">4</span>
+                            <button type="button" class="counter-btn" onclick="changeGuestCount(1)">+</button>
+                            <span style="margin-left: 15px; color: #7f8c8d;">guests (2-8)</span>
+                        </div>
+                        <input type="hidden" id="guestCountInput" name="guestCount" value="4">
+                    </div>
+                    <div class="form-group">
+                        <label for="eventType">Event Type</label>
+                        <select id="eventType" name="eventType">
+                            <option value="">Select event type</option>
+                            <option value="birthday">Birthday Celebration</option>
+                            <option value="anniversary">Anniversary</option>
+                            <option value="romantic">Romantic Dinner</option>
+                            <option value="business">Business Dinner</option>
+                            <option value="holiday">Holiday Gathering</option>
+                            <option value="casual">Casual Gathering</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label for="address">Event Location/Address <span class="required">*</span></label>
+                    <textarea id="address" name="address" placeholder="Please provide the full address where the event will take place" required></textarea>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2 class="section-title">Cuisine Preferences</h2>
+                <div class="form-group">
+                    <label>Preferred Cuisine Style (select all that interest you)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="italian" name="cuisine" value="italian">
+                            <label for="italian">Italian</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="french" name="cuisine" value="french">
+                            <label for="french">French</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="mediterranean" name="cuisine" value="mediterranean">
+                            <label for="mediterranean">Mediterranean</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="asian" name="cuisine" value="asian">
+                            <label for="asian">Asian Fusion</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="american" name="cuisine" value="american">
+                            <label for="american">Modern American</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="seafood" name="cuisine" value="seafood">
+                            <label for="seafood">Seafood</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="mealType">Meal Type <span class="required">*</span></label>
+                        <select id="mealType" name="mealType" required>
+                            <option value="">Select meal type</option>
+                            <option value="lunch">Lunch</option>
+                            <option value="dinner">Dinner</option>
+                            <option value="brunch">Brunch</option>
+                            <option value="appetizers">Appetizers & Cocktails</option>
+                            <option value="full-service">Full Day Service</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="budget">Budget Range</label>
+                        <select id="budget" name="budget">
+                            <option value="">Prefer not to specify</option>
+                            <option value="under-500">Under $500</option>
+                            <option value="500-1000">$500 - $1,000</option>
+                            <option value="1000-2000">$1,000 - $2,000</option>
+                            <option value="2000-plus">$2,000+</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2 class="section-title">Dietary Requirements & Allergies</h2>
+                <div class="form-group">
+                    <label>Dietary Restrictions (select all that apply)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="vegetarian" name="dietary" value="vegetarian">
+                            <label for="vegetarian">Vegetarian</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="vegan" name="dietary" value="vegan">
+                            <label for="vegan">Vegan</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="gluten-free" name="dietary" value="gluten-free">
+                            <label for="gluten-free">Gluten-Free</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dairy-free" name="dietary" value="dairy-free">
+                            <label for="dairy-free">Dairy-Free</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="keto" name="dietary" value="keto">
+                            <label for="keto">Keto</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="paleo" name="dietary" value="paleo">
+                            <label for="paleo">Paleo</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="allergies">Food Allergies & Additional Dietary Notes</label>
+                    <textarea id="allergies" name="allergies" placeholder="Please list any food allergies, intolerances, or specific dietary requirements we should know about"></textarea>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2 class="section-title">Additional Information</h2>
+                <div class="form-group">
+                    <label for="specialRequests">Special Requests or Menu Preferences</label>
+                    <textarea id="specialRequests" name="specialRequests" placeholder="Tell us about any specific dishes you'd love to include, cooking styles you prefer, or special touches for your event"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="additionalServices">Additional Services Needed</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="grocery-shopping" name="services" value="grocery-shopping">
+                            <label for="grocery-shopping">Grocery Shopping</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="setup-cleanup" name="services" value="setup-cleanup">
+                            <label for="setup-cleanup">Table Setup & Cleanup</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="wine-pairing" name="services" value="wine-pairing">
+                            <label for="wine-pairing">Wine Pairing</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="serving" name="services" value="serving">
+                            <label for="serving">Service Staff</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="price-estimator" id="priceEstimator">
+                <h3>Estimated Investment</h3>
+                <div class="price-breakdown" id="priceBreakdown">
+                    </div>
+                <div class="total-price-display">
+                    Estimated Total: <span id="estimatedTotal">$0</span>
+                </div>
+                <p class="price-disclaimer">*This is an estimate based on DROP KITCHEN standard pricing. Final menu selections may affect confirmation price.</p>
+            </div>
+
+            <div class="submit-section">
+                <button type="submit" class="submit-btn">Submit Booking Request</button>
+                <div class="note">
+                    <strong>Next Steps:</strong> DROP KITCHEN will review your request and contact you within 24 hours to discuss menu options, confirm pricing, and finalize your professional booking.
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // JS remains untouched.
+        
+        // Set minimum date to today
+        document.getElementById('eventDate').min = new Date().toISOString().split('T')[0];
+        
+        let guestCount = 4;
+
+        // Pricing Configuration
+        const pricingConfig = {
+            meals: {
+                'lunch': 75,
+                'dinner': 125,
+                'brunch': 65,
+                'appetizers': 55,
+                'full-service': 350
+            },
+            services: { 
+                'grocery-shopping': { type: 'flat', rate: 75, name: 'Grocery Shopping' },
+                'setup-cleanup': { type: 'flat', rate: 100, name: 'Table Setup & Cleanup' },
+                'wine-pairing': { type: 'per-person', rate: 45, name: 'Wine Pairing' },
+                'serving': { type: 'flat', rate: 200, name: 'Service Staff' }
+            }
+        };
+
+        // Calculate and Display Price
+        function updatePrice() {
+            const mealType = document.getElementById('mealType').value;
+            const estimatorDiv = document.getElementById('priceEstimator');
+            
+            if (!mealType) {
+                estimatorDiv.style.display = 'none';
+                return;
+            }
+            
+            estimatorDiv.style.display = 'block';
+            
+            let total = 0;
+            let breakdownHTML = '';
+            
+            // 1. Meal Cost
+            const mealRate = pricingConfig.meals[mealType];
+            const mealTotal = mealRate * guestCount;
+            total += mealTotal;
+            
+            const mealName = mealType.charAt(0).toUpperCase() + mealType.slice(1).replace('-', ' ');
+            breakdownHTML += `
+                <div class="breakdown-item">
+                    <span>${mealName} (${guestCount} guests @ $${mealRate})</span>
+                    <span>$${mealTotal}</span>
+                </div>`;
+            
+            // 2. Services Cost
+            const serviceCheckboxes = document.querySelectorAll('input[name="services"]:checked');
+            serviceCheckboxes.forEach(cb => {
+                const service = pricingConfig.services[cb.value];
+                let cost = 0;
+                let label = '';
+                
+                if (service.type === 'flat') {
+                    cost = service.rate;
+                    label = `${service.name} (Flat Fee)`;
+                } else if (service.type === 'per-person') {
+                    cost = service.rate * guestCount;
+                    label = `${service.name} (${guestCount} guests @ $${service.rate})`;
+                }
+                
+                total += cost;
+                breakdownHTML += `
+                    <div class="breakdown-item">
+                        <span>${label}</span>
+                        <span>$${cost}</span>
+                    </div>`;
+            });
+            
+            // 3. Update DOM
+            document.getElementById('priceBreakdown').innerHTML = breakdownHTML;
+            document.getElementById('estimatedTotal').textContent = `$${total}`;
+        }
+
+        // Guest Counter logic
+        function changeGuestCount(change) {
+            const newCount = guestCount + change;
+            if (newCount >= 2 && newCount <= 8) {
+                guestCount = newCount;
+                document.getElementById('guestCountDisplay').textContent = guestCount;
+                document.getElementById('guestCountInput').value = guestCount;
+                updatePrice();
+            }
+        }
+        
+        // Add Event Listeners for Validation and Pricing
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('mealType').addEventListener('change', updatePrice);
+            
+            document.querySelectorAll('input[name="services"]').forEach(checkbox => {
+                checkbox.addEventListener('change', updatePrice);
+            });
+
+            // Form validation visuals updated for modern scheme
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('invalid', function() {
+                    this.style.borderColor = '#F7A72D'; /* Orange for invalid */
+                });
+                
+                input.addEventListener('input', function() {
+                    if (this.checkValidity()) {
+                        this.style.borderColor = '#2F7386'; /* Teal for valid */
+                    } else {
+                        this.style.borderColor = '#F7A72D';
+                    }
+                });
+            });
+        });
+
+        // Handle Form Submission (With Working Quotes!)
+        async function handleSubmit(event) {
+            event.preventDefault();
+            
+            const submitBtn = document.querySelector('.submit-btn');
+            const originalBtnText = submitBtn.textContent;
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+
+            const formData = new FormData(event.target);
+            const data = {};
+            
+            for (let [key, value] of formData.entries()) {
+                if (data[key]) {
+                    if (Array.isArray(data[key])) {
+                        data[key].push(value);
+                    } else {
+                        data[key] = [data[key], value];
+                    }
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            const mealType = document.getElementById('mealType').value;
+            if (mealType) {
+                data.estimatedTotal = document.getElementById('estimatedTotal').textContent;
+            }
+            
+            try {
+                // *** This line still has your endpoint and the working quotes! ***
+                const response = await fetch('https://formspree.io/f/xdaljkng', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    alert('Thank you for your booking request! DROP KITCHEN will contact you within 24 hours to confirm your private chef experience.');
+                    event.target.reset();
+                    document.getElementById('priceEstimator').style.display = 'none';
+                    guestCount = 4;
+                    document.getElementById('guestCountDisplay').textContent = guestCount;
+                } else {
+                    alert('Oops! There was a problem submitting your form. Please try again.');
+                }
+            } catch (error) {
+                alert('Oops! There was a network error. Please check your connection and try again.');
+            } finally {
+                submitBtn.textContent = originalBtnText;
+                submitBtn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
